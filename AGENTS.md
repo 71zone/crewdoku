@@ -105,7 +105,7 @@ Two rules for anything that releases:
 
 Merging the Release PR also deploys. `release.yml` hands the new tag to
 `deploy.yml`, which checks the tag out, re-runs lint/test/build/e2e there, and ends
-in `wrangler deploy --tag <tag>`. Production is https://crewdoku.8bu.dev, so it
+in `wrangler deploy --tag <tag>`. Production is https://crewdoku.71.zone, so it
 only moves forward through tagged, tested commits. Rollback is the same workflow
 dispatched by hand with an older tag (`gh workflow run deploy.yml -f
 tag=v0.1.0`); `wrangler rollback --message ...` from a terminal is the emergency
@@ -120,7 +120,7 @@ without PostHog: analytics are production-only.
 One-time setup the maintainer does by hand (dashboard, nothing in-repo):
 
 - Repo secrets: `CLOUDFLARE_API_TOKEN` — Account → Workers Scripts: `Edit`, plus
-  Zone `8bu.dev` → Workers Routes: `Edit` (the custom domain; the older token UI
+  Zone `71.zone` → Workers Routes: `Edit` (the custom domain; the older token UI
   spells both permissions "Write") — and `CLOUDFLARE_ACCOUNT_ID`.
 - GitHub Environment `production`: secret `VITE_POSTHOG_PROJECT_TOKEN` and
   variable `VITE_POSTHOG_HOST`. The environment is what keeps analytics out of
