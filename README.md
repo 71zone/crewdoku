@@ -7,7 +7,7 @@ and the coverage each shift needs, press **Generate**, and get a fair,
 rule-legal roster you can tweak by hand and export. It runs entirely in your
 browser — no server, no account, and your schedule never leaves your machine.
 
-**Try it:** <https://crewdoku.8bu.dev>
+**Try it:** <https://crewdoku.71.zone>
 
 ![Crewdoku](app/public/og-image.png)
 
@@ -59,7 +59,7 @@ a single-user, offline app for the one person who owns the schedule. It is an
 Tested with Node 24 and [pnpm](https://pnpm.io) (pinned via `packageManager`).
 
 ```bash
-git clone https://github.com/8bu/crewdoku.git
+git clone https://github.com/71zone/crewdoku.git
 cd crewdoku
 corepack enable pnpm
 pnpm install
@@ -167,7 +167,7 @@ with the workflow token).
 
 ## Deploy
 
-Production is <https://crewdoku.8bu.dev> — the `crewdoku` Worker described by
+Production is <https://crewdoku.71.zone> — the `crewdoku` Worker described by
 [`app/wrangler.jsonc`](app/wrangler.jsonc). It deploys from a version tag, never
 from a branch:
 

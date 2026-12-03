@@ -7,7 +7,7 @@ function assetEnv(response: Response) {
 }
 
 function requestFrom(country: string): Request {
-  return new Request('https://crewdoku.8bu.dev/', { headers: { 'cf-ipcountry': country } })
+  return new Request('https://crewdoku.71.zone/', { headers: { 'cf-ipcountry': country } })
 }
 
 describe('worker geo locale default', () => {
