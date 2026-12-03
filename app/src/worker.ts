@@ -18,11 +18,20 @@ interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
 }
 
+/** Retired hostname; every request is sent to the same path on the new one. */
+const LEGACY_HOST = 'crewdoku.8bu.dev'
+const CANONICAL_ORIGIN = 'https://crewdoku.71.zone'
+
 /** One year — the decision is a default, not a session value. */
 const GEO_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url)
+    if (url.hostname === LEGACY_HOST) {
+      return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301)
+    }
+
     const locale = localeForCountry(request.headers.get('cf-ipcountry'))
     const res = await env.ASSETS.fetch(request)
 

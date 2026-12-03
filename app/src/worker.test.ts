@@ -45,3 +45,14 @@ describe('worker geo locale default', () => {
     expect(res.headers.get('cache-control')).toBe('public, max-age=60')
   })
 })
+
+describe('worker legacy host redirect', () => {
+  it('301s the retired host to the same path and query on crewdoku.71.zone', async () => {
+    const env = assetEnv(new Response('unused'))
+    const res = await worker.fetch(new Request('https://crewdoku.8bu.dev/sitemap.xml?a=1'), env)
+
+    expect(res.status).toBe(301)
+    expect(res.headers.get('location')).toBe('https://crewdoku.71.zone/sitemap.xml?a=1')
+    expect(env.ASSETS.fetch).not.toHaveBeenCalled()
+  })
+})

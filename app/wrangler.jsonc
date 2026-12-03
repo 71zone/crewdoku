@@ -21,7 +21,12 @@
     // reaching src/worker.ts. Non-HTML assets are returned untouched.
     "run_worker_first": true
   },
-  "routes": [{ "pattern": "crewdoku.8bu.dev", "custom_domain": true }],
+  // crewdoku.8bu.dev is retired but stays attached so the Worker can 301 it to
+  // crewdoku.71.zone (see src/worker.ts); drop it once the old links are gone.
+  "routes": [
+    { "pattern": "crewdoku.71.zone", "custom_domain": true },
+    { "pattern": "crewdoku.8bu.dev", "custom_domain": true }
+  ],
   // Preview URLs (Workers Previews, open beta): each branch's `wrangler preview`
   // gets <preview-name>-crewdoku.<subdomain>.workers.dev. Explicit because this
   // Worker has a route, which makes wrangler default `workers_dev` off, and
